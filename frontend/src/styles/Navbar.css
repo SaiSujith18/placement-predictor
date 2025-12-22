@@ -1,0 +1,41 @@
+.center-nav {
+  display: flex;
+  justify-content: center;   /* ✅ FULL CENTER */
+  align-items: center;
+  gap: 24px;
+  padding: 12px;
+  background: var(--tg-card);
+  border-bottom: 1px solid var(--tg-border);
+  flex-wrap: wrap;          /* ✅ mobile friendly */
+}
+
+/* Center all links */
+.nav-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ✅ User section NOW ALSO CENTERED */
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Links */
+.nav a {
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: var(--tg-text);
+  background: #f0f7ff;
+  font-size: 0.9rem;
+}
+
+.nav a.active {
+  background: var(--tg-primary);
+  color: #fff;
+}

@@ -1,0 +1,39 @@
+/* Center the whole placement page */
+.placement-page {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Centered card container */
+.placement-container {
+  width: 100%;
+  max-width: 720px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #dbeafe;
+  padding: 20px;
+}
+
+/* Center the title */
+.placement-title {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #229ed9;
+}
+
+/* Note text under title */
+.placement-note {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+/* Prediction box style */
+.prediction-box {
+  margin-top: 20px;
+  background: #eef;
+  padding: 10px;
+  border-radius: 8px;
+}

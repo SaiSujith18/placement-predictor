@@ -1,101 +1,98 @@
 /* ===========================
-   Global Styles
+   Telegram Global Theme
 =========================== */
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  background: #141414;
-  color: #fff;
-  transition: background 0.3s ease, color 0.3s ease;
-}
-
-h2 {
-  text-align: center;
-  margin: 20px 0;
-  color: #e50914;
-  font-weight: 700;
-  font-size: 2.5em;
+:root {
+  --tg-bg: #e7f2fb;          /* Telegram light background */
+  --tg-card: #ffffff;       /* White cards */
+  --tg-primary: #229ed9;    /* Telegram blue */
+  --tg-primary-dark: #1b87bd;
+  --tg-text: #1f2937;
+  --tg-muted: #6b7280;
+  --tg-border: #dbeafe;
 }
 
 /* ===========================
-   Container
+   Base (Mobile First)
 =========================== */
-.container {
-  max-width: 1000px;
-  margin: 30px auto;
-  padding: 30px;
-  background: rgba(0, 0, 0, 0.85);
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(10px);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-.container:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.9);
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--tg-bg);
+  color: var(--tg-text);
+}
+
+/* ===========================
+   Headings
+=========================== */
+h2 {
+  text-align: center;
+  margin: 16px 0;
+  color: var(--tg-primary);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 2.3vw + 1.3rem, 2.7rem);
+}
+
+/* ===========================
+   Containers
+=========================== */
+.container {
+  width: 92%;
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+  background: var(--tg-card);
+  border-radius: 12px;
+  border: 1px solid var(--tg-border);
 }
 
 /* ===========================
    Form Elements
 =========================== */
-input, select, textarea {
+input,
+select,
+textarea {
   display: block;
   width: 100%;
-  padding: 14px;
-  margin-bottom: 18px;
-  border-radius: 10px;
-  border: 1px solid #333;
-  font-size: 1rem;
-  box-sizing: border-box;
-  background: #333;
-  color: #fff;
-  transition: all 0.3s ease;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--tg-border);
+  font-size: 0.95rem;
+  background: #ffffff;
+  color: var(--tg-text);
 }
 
-input:focus, textarea:focus {
-  border-color: #e50914;
-  box-shadow: 0 0 12px rgba(229, 9, 20, 0.25);
-  transform: scale(1.01);
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--tg-primary);
+  outline: none;
 }
 
+/* ===========================
+   Buttons (Telegram Style)
+=========================== */
 button {
   width: 100%;
-  padding: 14px;
-  background: linear-gradient(135deg, #e50914, #b81d24);
-  background-size: 300% 300%;
+  padding: 12px;
+  background: var(--tg-primary);
   color: white;
   border: none;
-  border-radius: 12px;
-  font-size: 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
   cursor: pointer;
   font-weight: bold;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  transition: all 0.3s ease, transform 0.2s ease;
-  animation: gradientMove 5s ease infinite;
-  position: relative;
-  overflow: hidden;
 }
 
 button:hover {
-  transform: scale(1.05) translateY(-2px);
-  box-shadow: 0 8px 22px rgba(229, 9, 20, 0.5);
-}
-
-/* Ripple effect for buttons */
-button:active::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 300%;
-  height: 300%;
-  background: rgba(255, 255, 255, 0.4);
-  border-radius: 50%;
-  transform: translate(-50%, -50%) scale(0);
-  animation: ripple 0.6s linear;
-  z-index: 1;
+  background: var(--tg-primary-dark);
 }
 
 /* ===========================
@@ -104,84 +101,96 @@ button:active::after {
 p.message {
   text-align: center;
   font-weight: 500;
-  margin-top: 12px;
-  color: #ccc;
+  margin-top: 10px;
+  color: var(--tg-muted);
+  font-size: 0.9rem;
 }
 
 /* ===========================
    Links
 =========================== */
 a {
-  color: #e50914;
+  color: var(--tg-primary);
   text-decoration: none;
-  transition: color 0.3s ease;
 }
 
 a:hover {
   text-decoration: underline;
-  color: #b81d24;
 }
 
 /* ===========================
-   Navbar
+   Navbar (Telegram Style)
 =========================== */
 .navbar {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  background: #141414;
-  padding: 12px 20px;
-  color: white;
-  font-weight: 500;
+  background: var(--tg-card);
+  padding: 10px 14px;
+  color: var(--tg-text);
+  border-bottom: 1px solid var(--tg-border);
+}
+
+.navbar-logo {
+  flex: 1 1 100%;
+  margin-bottom: 8px;
 }
 
 .navbar-logo a {
-  color: white;
-  font-size: 20px;
+  color: var(--tg-primary);
+  font-size: 1.2rem;
   font-weight: bold;
   text-decoration: none;
+}
+
+.navbar-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
 }
 
 .navbar-links a {
-  margin-left: 20px;
-  color: white;
+  color: var(--tg-text);
   text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.navbar-links a:hover {
-  color: #e50914;
+  font-size: 0.9rem;
+  background: #f0f7ff;
+  padding: 6px 10px;
+  border-radius: 6px;
 }
 
 .navbar-links a.active {
-  font-weight: bold;
+  background: var(--tg-primary);
+  color: white;
 }
 
 /* ===========================
-   Nav User & Logout Button
+   Nav User & Logout
 =========================== */
 .nav-user {
-  margin-left: auto;
+  margin-left: 0;
+  margin-top: 8px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #e6eef6;
-  font-size: 0.95rem;
+  gap: 8px;
+  color: var(--tg-text);
+  font-size: 0.85rem;
+  width: 100%;
+  justify-content: flex-start;
 }
 
 .logout-btn {
-  background: #e50914;
+  background: var(--tg-primary);
   color: #fff;
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
   border: none;
   cursor: pointer;
-  transition: background 0.2s ease, box-shadow 0.3s ease;
+  font-size: 0.85rem;
 }
 
 .logout-btn:hover {
-  background: #b81d24;
-  box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
+  background: var(--tg-primary-dark);
 }
 
 /* ===========================
@@ -189,53 +198,94 @@ a:hover {
 =========================== */
 .home-cards {
   display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  margin-top: 30px;
-  gap: 20px;
+  flex-direction: column;
+  margin-top: 24px;
+  gap: 16px;
 }
 
 .card {
-  flex: 1 1 250px;
-  background: rgba(0, 0, 0, 0.85);
-  border-radius: 12px;
-  padding: 20px;
+  background: var(--tg-card);
+  border-radius: 10px;
+  padding: 18px;
   text-align: center;
   text-decoration: none;
-  color: #fff;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+  color: var(--tg-text);
+  border: 1px solid var(--tg-border);
 }
 
 /* ===========================
-   Responsive
+   Breakpoints
 =========================== */
-@media (max-width: 768px) {
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .container {
+    margin: 30px auto;
+    padding: 24px;
+    width: 90%;
+  }
+
+  .navbar {
+    flex-wrap: nowrap;
+  }
+
+  .navbar-logo {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+    margin-right: 20px;
+  }
+
+  .navbar-links {
+    width: auto;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .nav-user {
+    width: auto;
+    margin-top: 0;
+    justify-content: flex-end;
+  }
+
   .home-cards {
-    flex-direction: column;
-    gap: 15px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+  }
+
+  .card {
+    flex: 1 1 250px;
+  }
+
+  button {
+    font-size: 1rem;
+    padding: 14px;
+  }
+}
+
+/* Desktop / Large screens */
+@media (min-width: 1024px) {
+  .container {
+    margin: 40px auto;
+    padding: 30px;
+    width: 100%;
+  }
+
+  .navbar {
+    padding: 12px 40px;
+  }
+
+  .navbar-logo a {
+    font-size: 1.4rem;
   }
 
   .navbar-links a {
-    margin-left: 10px;
+    font-size: 0.95rem;
+    margin-left: 12px;
   }
-}
 
-/* ===========================
-   Animations
-=========================== */
-@keyframes ripple {
-  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
-  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
-}
-
-@keyframes gradientMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  .nav-user {
+    font-size: 0.95rem;
+  }
 }

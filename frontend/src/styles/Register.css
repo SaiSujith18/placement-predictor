@@ -1,0 +1,148 @@
+/* ===========================
+   Register Page Wrapper (Center Layout)
+=========================== */
+
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e7f2fb;   /* Telegram background */
+  padding: 20px;
+}
+
+/* ===========================
+   Register Page Card
+=========================== */
+
+.register-container {
+  width: 100%;
+  max-width: 450px;
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #dbeafe;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #1f2937;
+}
+
+/* ===========================
+   Title
+=========================== */
+
+.register-title {
+  font-size: 2.1em;
+  text-align: center;
+  color: #229ed9;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+/* ===========================
+   Form
+=========================== */
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.register-form label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.register-form input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #dbeafe;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 15px;
+  outline: none;
+}
+
+.register-form input:focus {
+  border-color: #229ed9;
+}
+
+/* ===========================
+   Register Button
+=========================== */
+
+.register-form button {
+  margin-top: 10px;
+  padding: 12px;
+  background: #229ed9;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.register-form button:hover {
+  background: #1b87bd;
+}
+
+/* ===========================
+   Messages
+=========================== */
+
+.register-message {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.register-message.success {
+  color: #22c55e;
+}
+
+.register-message.error {
+  color: #ef4444;
+}
+
+/* ===========================
+   Login Link
+=========================== */
+
+.register-link {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.register-link a {
+  color: #229ed9;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 600px) {
+  .register-container {
+    padding: 20px;
+  }
+
+  .register-title {
+    font-size: 1.8em;
+  }
+
+  .register-form input,
+  .register-form button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
