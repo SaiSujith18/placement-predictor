@@ -1,77 +1,75 @@
-import os
+# ml/train_models.py
+
 import pandas as pd
 import joblib
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import classification_report, confusion_matrix
+import os
 
-# ========================
-# Paths
-# ========================
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.ensemble import GradientBoostingClassifier
 
-data_path = os.path.join(
-    r"C:\Users\SAISUJITH\OneDrive\Desktop\placement-predictor\data\processed",
-    "placement_prediction.csv")
+BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+DATA_PATH = os.path.join(BASE_DIR, "data","processed", "placement_predictor.pkl")
+MODEL_DIR = os.path.join(BASE_DIR, "models")
 
-model_dir = os.path.join(BASE_DIR, "ml", "models")
-model_path = os.path.join(model_dir, "placement_predictor.joblib")
-scaler_path = os.path.join(model_dir, "scaler.joblib")
 
-os.makedirs(model_dir, exist_ok=True)
+def train_and_save_model():
 
-# ========================
-# Load Dataset
-# ========================
-placement_df = pd.read_csv(data_path)
+    # 1️⃣ Load dataset
+    print(DATA_PATH)
+    df = pd.read_pickle(DATA_PATH)
+    
+    X = df.drop("PlacedOrNot", axis=1)
+    y = df["PlacedOrNot"]
 
-features = [
-    "cgpa", "iq", "internship", "projects", 
-    "training", "technical", "communication"
-]
-X = placement_df[features]
-y = placement_df["placement"]
+    # 2️⃣ Column groups
+    num_scaled_cols = ["CGPA"]
+    cat_cols = ["Gender", "Stream", "HistoryOfBacklogs"]
+    passthrough_cols = ["Age", "Internships"]
 
-# ========================
-# Standardize Features
-# ========================
-scaler = StandardScaler()
-X_scaled = scaler.fit_transform(X)
+    # 3️⃣ Preprocessor
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ("cgpa", StandardScaler(), num_scaled_cols),
+            ("cat", OneHotEncoder(handle_unknown="ignore"), cat_cols)
+        ],
+        remainder="passthrough"
+    )
 
-# ========================
-# Train/Test Split
-# ========================
-X_train, X_test, y_train, y_test = train_test_split(
-    X_scaled, y, test_size=0.2, random_state=42, stratify=y
-)
+    # 4️⃣ Gradient Boosting model
+    model = GradientBoostingClassifier(
+        n_estimators=200,
+        learning_rate=0.05,
+        max_depth=3,
+        random_state=42
+    )
 
-# ========================
-# Train Logistic Regression
-# ========================
-model = LogisticRegression(class_weight="balanced", max_iter=1000)
-model.fit(X_train, y_train)
+    # 5️⃣ Pipeline
+    pipeline = Pipeline([
+        ("preprocessing", preprocessor),
+        ("model", model)
+    ])
 
-# ========================
-# Evaluation
-# ========================
-y_pred = model.predict(X_test)
-print("=== Training Report ===")
-print(classification_report(y_test, y_pred))
-print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+    # 6️⃣ Train
+    pipeline.fit(X, y)
 
-# ========================
-# Save Model + Scaler
-# ========================
-joblib.dump(model, model_path)
-joblib.dump(scaler, scaler_path)
+    # 7️⃣ Save model & preprocessor
+    os.makedirs(MODEL_DIR, exist_ok=True)
 
-print(f"✅ Model and scaler saved in {model_dir}")
+    joblib.dump(
+        pipeline.named_steps["model"],
+        os.path.join(MODEL_DIR, "placement_model.joblib")
+    )
 
-# ========================
-# Load Model + Scaler (Absolute Path)
-# ========================
-model = joblib.load(model_path)
-scaler = joblib.load(scaler_path)
+    joblib.dump(
+        pipeline.named_steps["preprocessing"],
+        os.path.join(MODEL_DIR, "preprocessor.joblib")
+    )
 
-print("✅ Model and scaler loaded successfully")
+    print("Gradient Boosting model trained with CGPA scaling only")
+
+
+if __name__ == "__main__":
+    train_and_save_model()
+
