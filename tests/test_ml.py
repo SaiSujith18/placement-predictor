@@ -26,10 +26,10 @@ print("Placement Probability:", placement_prob)
 # -----------------------------
 # 2️⃣ TEST SKILL MATCHER
 # -----------------------------
-
+role = "Data Scientist"
 user_skills = ["python", "sql", "statistics"]
 
-role_skill_map = {
+"""role_skill_map = {
     "must": {
         "python",
         "sql",
@@ -46,10 +46,10 @@ role_skill_map = {
         "nlp",
         "deep learning"
     }
-}
+}"""
 
-skill_score = skill_match_score(user_skills, role_skill_map)
-missing_skills = get_ordered_missing_skills(user_skills, role_skill_map)
+skill_score = skill_match_score(user_skills, role)
+missing_skills = get_ordered_missing_skills(user_skills, role)
 
 print("Skill Match Score:", skill_score)
 print("Missing Skills (ordered):", missing_skills)

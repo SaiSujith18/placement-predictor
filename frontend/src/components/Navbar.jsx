@@ -1,52 +1,18 @@
-import React from "react";
-import { NavLink } from "react-router-dom";
-import "..styles/Navbar.css";
+import { Link } from "react-router-dom";
+import "../styles/navbar.css";
 
-export default function Navbar({ user, handleLogout }) {
+const Navbar = () => {
   return (
-<nav className="nav center-nav">
-      <div className="nav-links">
-        <NavLink to="/" end className={({ isActive }) => (isActive ? "active" : "")}>
-          Home
-        </NavLink>
+    <header className="navbar">
+      <div className="navbar__brand">Placement Predictor</div>
 
-        <NavLink to="/about" className={({ isActive }) => (isActive ? "active" : "")}>
-          About
-        </NavLink>
-
-        <NavLink to="/placement" className={({ isActive }) => (isActive ? "active" : "")}>
-          Placement Form
-        </NavLink>
-
-        <NavLink to="/recommendations" className={({ isActive }) => (isActive ? "active" : "")}>
-          Recommendations
-        </NavLink>
-
-        <NavLink to="/faq" className={({ isActive }) => (isActive ? "active" : "")}>
-          FAQ
-        </NavLink>
-
-        {!user && (
-          <>
-            <NavLink to="/login" className={({ isActive }) => (isActive ? "active" : "")}>
-              Login
-            </NavLink>
-
-            <NavLink to="/register" className={({ isActive }) => (isActive ? "active" : "")}>
-              Register
-            </NavLink>
-          </>
-        )}
-      </div>
-
-      {user && (
-        <div className="nav-user">
-          <span className="small">Hello, {user.name}</span>
-          <button onClick={handleLogout} className="btn">
-            Logout
-          </button>
-        </div>
-      )}
-    </nav>
+      <nav className="navbar__links">
+        <Link to="/">Home</Link>
+        <Link to="/login">Login</Link>
+        <Link to="/register">Register</Link>
+      </nav>
+    </header>
   );
-}
+};
+
+export default Navbar;

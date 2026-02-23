@@ -1,291 +1,42 @@
-/* ===========================
-   Telegram Global Theme
-=========================== */
-:root {
-  --tg-bg: #e7f2fb;          /* Telegram light background */
-  --tg-card: #ffffff;       /* White cards */
-  --tg-primary: #229ed9;    /* Telegram blue */
-  --tg-primary-dark: #1b87bd;
-  --tg-text: #1f2937;
-  --tg-muted: #6b7280;
-  --tg-border: #dbeafe;
-}
-
-/* ===========================
-   Base (Mobile First)
-=========================== */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  background: var(--tg-bg);
-  color: var(--tg-text);
-}
-
-/* ===========================
-   Headings
-=========================== */
-h2 {
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
   text-align: center;
-  margin: 16px 0;
-  color: var(--tg-primary);
-  font-weight: 700;
-  font-size: clamp(1.8rem, 2.3vw + 1.3rem, 2.7rem);
 }
 
-/* ===========================
-   Containers
-=========================== */
-.container {
-  width: 92%;
-  max-width: 1000px;
-  margin: 20px auto;
-  padding: 20px;
-  background: var(--tg-card);
-  border-radius: 12px;
-  border: 1px solid var(--tg-border);
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
-/* ===========================
-   Form Elements
-=========================== */
-input,
-select,
-textarea {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin-bottom: 14px;
-  border-radius: 8px;
-  border: 1px solid var(--tg-border);
-  font-size: 0.95rem;
-  background: #ffffff;
-  color: var(--tg-text);
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: var(--tg-primary);
-  outline: none;
-}
-
-/* ===========================
-   Buttons (Telegram Style)
-=========================== */
-button {
-  width: 100%;
-  padding: 12px;
-  background: var(--tg-primary);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  cursor: pointer;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-
-button:hover {
-  background: var(--tg-primary-dark);
-}
-
-/* ===========================
-   Messages
-=========================== */
-p.message {
-  text-align: center;
-  font-weight: 500;
-  margin-top: 10px;
-  color: var(--tg-muted);
-  font-size: 0.9rem;
-}
-
-/* ===========================
-   Links
-=========================== */
-a {
-  color: var(--tg-primary);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-/* ===========================
-   Navbar (Telegram Style)
-=========================== */
-.navbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  background: var(--tg-card);
-  padding: 10px 14px;
-  color: var(--tg-text);
-  border-bottom: 1px solid var(--tg-border);
-}
-
-.navbar-logo {
-  flex: 1 1 100%;
-  margin-bottom: 8px;
-}
-
-.navbar-logo a {
-  color: var(--tg-primary);
-  font-size: 1.2rem;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.navbar-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  width: 100%;
-}
-
-.navbar-links a {
-  color: var(--tg-text);
-  text-decoration: none;
-  font-size: 0.9rem;
-  background: #f0f7ff;
-  padding: 6px 10px;
-  border-radius: 6px;
-}
-
-.navbar-links a.active {
-  background: var(--tg-primary);
-  color: white;
-}
-
-/* ===========================
-   Nav User & Logout
-=========================== */
-.nav-user {
-  margin-left: 0;
-  margin-top: 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--tg-text);
-  font-size: 0.85rem;
-  width: 100%;
-  justify-content: flex-start;
-}
-
-.logout-btn {
-  background: var(--tg-primary);
-  color: #fff;
-  padding: 6px 12px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  font-size: 0.85rem;
-}
-
-.logout-btn:hover {
-  background: var(--tg-primary-dark);
-}
-
-/* ===========================
-   Cards
-=========================== */
-.home-cards {
-  display: flex;
-  flex-direction: column;
-  margin-top: 24px;
-  gap: 16px;
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
 }
 
 .card {
-  background: var(--tg-card);
-  border-radius: 10px;
-  padding: 18px;
-  text-align: center;
-  text-decoration: none;
-  color: var(--tg-text);
-  border: 1px solid var(--tg-border);
+  padding: 2em;
 }
 
-/* ===========================
-   Breakpoints
-=========================== */
-
-/* Tablet and up */
-@media (min-width: 768px) {
-  .container {
-    margin: 30px auto;
-    padding: 24px;
-    width: 90%;
-  }
-
-  .navbar {
-    flex-wrap: nowrap;
-  }
-
-  .navbar-logo {
-    flex: 0 0 auto;
-    margin-bottom: 0;
-    margin-right: 20px;
-  }
-
-  .navbar-links {
-    width: auto;
-    flex: 1;
-    justify-content: center;
-  }
-
-  .nav-user {
-    width: auto;
-    margin-top: 0;
-    justify-content: flex-end;
-  }
-
-  .home-cards {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    gap: 20px;
-  }
-
-  .card {
-    flex: 1 1 250px;
-  }
-
-  button {
-    font-size: 1rem;
-    padding: 14px;
-  }
-}
-
-/* Desktop / Large screens */
-@media (min-width: 1024px) {
-  .container {
-    margin: 40px auto;
-    padding: 30px;
-    width: 100%;
-  }
-
-  .navbar {
-    padding: 12px 40px;
-  }
-
-  .navbar-logo a {
-    font-size: 1.4rem;
-  }
-
-  .navbar-links a {
-    font-size: 0.95rem;
-    margin-left: 12px;
-  }
-
-  .nav-user {
-    font-size: 0.95rem;
-  }
+.read-the-docs {
+  color: #888;
 }
