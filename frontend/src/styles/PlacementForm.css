@@ -1,39 +1,40 @@
-/* Center the whole placement page */
-.placement-page {
+.placement-form {
+  max-width: 500px;
+  margin: 30px auto;
+}
+
+.form-group {
   display: flex;
-  justify-content: center;
-  padding: 20px;
+  flex-direction: column;
+  margin-bottom: 14px;
 }
 
-/* Centered card container */
-.placement-container {
-  width: 100%;
-  max-width: 720px;
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #dbeafe;
-  padding: 20px;
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 4px;
 }
 
-/* Center the title */
-.placement-title {
-  text-align: center;
-  margin-bottom: 10px;
-  color: #229ed9;
+.form-group input,
+.form-group select {
+  padding: 8px;
+  font-size: 14px;
 }
 
-/* Note text under title */
-.placement-note {
-  text-align: center;
-  font-size: 0.9rem;
-  color: #6b7280;
-  margin-bottom: 16px;
+.skills-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-/* Prediction box style */
-.prediction-box {
-  margin-top: 20px;
-  background: #eef;
+button {
+  margin-top: 15px;
   padding: 10px;
-  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.result-box {
+  margin-top: 20px;
+  padding: 12px;
+  border: 1px solid #ccc;
 }
