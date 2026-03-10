@@ -1,4 +1,5 @@
-import { useState } from "react";
+import React, { useState } from "react";
+import "../styles/auth.css";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -10,36 +11,22 @@ const Login = () => {
   };
 
   return (
-    <main style={{ padding: "40px" }}>
-      <h2>Login</h2>
+    <main className="auth">
+      <div className="auth__container">
+        <h2 className="auth__title">Login</h2>
 
-      <form onSubmit={handleSubmit}>
-        <div>
+        <form className="auth__form" onSubmit={handleSubmit}>
           <label>Email</label>
-          <br />
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
+          <input type="email" onChange={(e) => setEmail(e.target.value)} />
 
-        <br />
+          <br /><br />
 
-        <div>
           <label>Password</label>
-          <br />
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </div>
+          <input type="password" onChange={(e) => setPassword(e.target.value)} />
 
-        <br />
-
-        <button type="submit">Login</button>
-      </form>
+          <button type="submit">Login</button>
+        </form>
+      </div>
     </main>
   );
 };
